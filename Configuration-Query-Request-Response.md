@@ -263,6 +263,7 @@ pprint(client.getConfiguration(min([x[0] for x in manifest[min(manifest)]])))
 # terminate the connection
 client.stop()
 ```
+The above script produces the following output:
 ```
 # ./configuration-query-emanesh-api.py
 {u'address': ((u'10.100.0.1:0', 13),),
