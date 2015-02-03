@@ -5,7 +5,7 @@ The first message a client application should send to the emulator is a *Manifes
 A Manifest Query Request is a Request message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_MANIFEST`. The `Request.sequence` should be set to the next sequence number in the client message stream.
 
 Below is a condensed message definition for the Query Request message. For illustrative purposes, only those items relevant to manifest query requests have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
-```
+```protobuf
 message Request
 {
   message Query
@@ -35,7 +35,7 @@ message Request
 A Manifest Query Response is a Response message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_MANIFEST`. The `Response.sequence` is set to the next sequence number in the server message stream. The `Response.reference` is set to the sequence number of the associated client request.
 
 Below is a condensed message definition for the Manifest Query Response message. For illustrative purposes, only those items relevant to manifest query responses have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
-```
+```protobuf
 message Response
 { 
   message Query
