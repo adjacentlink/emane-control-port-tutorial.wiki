@@ -1,5 +1,4 @@
 * [[Home]]
-* [[Introduction]]
 * [[Transmission Protocol]]
 * Configuration
    * [[Query|Configuration Query]]
