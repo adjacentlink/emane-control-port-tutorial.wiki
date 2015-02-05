@@ -11,5 +11,6 @@
    * [[Query|Statistic Table Query]]
    * [[Clear|Statistic Table Clear]]
 * [[Changing Log Levels|Log Level Update]]
+* [[Working with Plugin Manifest XML|Plugin Manifest XML]]
 * [[Working with Any Types]]
 * [[Handling Errors]]
