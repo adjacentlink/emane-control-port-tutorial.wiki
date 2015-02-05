@@ -1,7 +1,7 @@
 A configuration update is sent to update one or more configuration parameter values associated with a specified component. A component is specified using its corresponding build id. One or more configuration parameters must be specified. Only configuration parameters that are *running-state modifiable* may be updated.
 
 ###<a name='Message Specification'></a> Message Specification
-A configuration update request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_CONFIGURATION`. The `Request.update.configuration.buildId` must be set to the build id of the target component. The `Request.update.configuration.parameters` list may contain one or more configuration `Request.Update.Configuration.Parameter` instances. Each parameter contains a `name` and `values` list of `Any` instances. Configuration parameters may have one or more values.
+A configuration update request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_CONFIGURATION`. The `Request.update.configuration.buildId` must be set to the build id of the target component. The `Request.update.configuration.parameters` list may contain one or more configuration `Request.Update.Configuration.Parameter` instances. Each parameter contains a `name` and `values` list of `Any` instances ([[Working with Any Types]]). Configuration parameters may have one or more values.
 
 The `Request.sequence` should be set to the next sequence number in the client message stream.
 
