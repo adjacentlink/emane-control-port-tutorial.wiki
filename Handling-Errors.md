@@ -38,7 +38,6 @@ message Response
 ###<a name='Low-Level Example'></a> Low-Level Example
 The below script attempts to clear a non existent statistic. Both the request and response messages are shown.
 ```Python
-#!/usr/bin/env python
 import socket
 import helpers 
 import emanesh.remotecontrolportapi_pb2 as remotecontrolportapi_pb2
@@ -83,6 +82,8 @@ response = helpers.transaction(sock,request)
 print '-' * 25,'\n','response\n','-' * 25
 print response
 ```
+[statistic-clear-error.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/statistic-clear-error.py)
+
 The above script produces the following output:
 ```
 ------------------------- 
@@ -112,7 +113,6 @@ error {
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
 When using the `emanesh.ControlPortClient` module, errors are translated to `ControlPortException` instances.
 ```Python
-#!/usr/bin/env python
 from emanesh import ControlPortClient,ControlPortException
 
 # create a control port connection to a running emulator instance
@@ -133,6 +133,8 @@ finally:
     # terminate the connection
     client.stop()
 ```
+[statistic-clear-error-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/statistic-clear-error-emanesh-api.py)
+
 The above script produces the following output:
 ```
 # ./statistic-clear-error-emanesh-api.py
