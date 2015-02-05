@@ -14,3 +14,4 @@
 * [[Working with Plugin Manifest XML|Plugin Manifest XML]]
 * [[Working with Any Types]]
 * [[Handling Errors]]
+* [[Scripting Commands]]
