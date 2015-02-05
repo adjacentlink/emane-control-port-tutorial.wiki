@@ -1,9 +1,11 @@
-A Statistic Query Request message is sent to retrieve one or more statistic element values of a specified component. A component is specified using its corresponding Build Id. Names of one or more statistic elements may be specified. If no statistic element names are specified, all of the component’s statistic element values will be returned.
+A statistic query is sent to retrieve one or more statistic values associated with a specified component. A component is specified using its corresponding build id. Names of one or more statistics may be specified. If no statistic names are specified, all of the component’s statistic values will be returned.
 
 ###<a name='Message Specification'></a> Message Specification
-A Statistic Query Request is a Request message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_STATISTIC`. The `Request.query.statistic.buildId` must be set to the Build Id of the target component. The `Request.query.statistic.names` list may contain 0 or more statistic element names to query. Specifying no names will result in all element values being returned. The `Request.sequence` should be set to the next sequence number in the client message stream.
+A statistic query request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_STATISTIC`. The `Request.query.statistic.buildId` must be set to the build id of the target component. The `Request.query.statistic.names` list may contain zero or more statistic element names to query. Specifying no names will result in all statistic values being returned.
 
-Below is a condensed message definition for the Statistic Query Request message. For illustrative purposes, only those items relevant to statistic query requests have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+The `Request.sequence` should be set to the next sequence number in the client message stream.
+
+Below is a condensed message definition for a statistic query request. For illustrative purposes, only those relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
 
 ```protobuf
 message Request
@@ -32,7 +34,6 @@ message Request
   enum RequestMessageType
   {
     TYPE_REQUEST_QUERY = 1;
-    TYPE_REQUEST_UPDATE = 2;
   }
 
   // message sequence number referenced in corresponding
@@ -46,11 +47,11 @@ message Request
   optional Query query = 3;
 }
 ```
-A Statistic Query Response is a Response message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_STATISTIC`. The `Response.query.statistic.buildId` is set to the Build Id of the target component. The `Response.query.statistic.elements` list contains 0 or more `Response.Query.Statistic.Element` entries. Each `Response.Query.Statistic.Element` contains a `name` and `value`.
+A statistic query response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_STATISTIC`. The `Response.query.statistic.buildId` is set to the build id of the target component. The `Response.query.statistic.elements` list contains 0 or more `Response.Query.Statistic.Element` entries. Each `Response.Query.Statistic.Element` contains a `name` and `value`.
 
-The `Response.sequence` is set to the next sequence number in the server message stream. The `Response.reference` is set to the sequence number of the associated client request.
+The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
 
-Below is a condensed message definition for the Statistic Query Response message. For illustrative purposes, only those items relevant to statistic query responses have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+Below is a condensed message definition for a statistic query response. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification. See [[Handling Errors]] for error response processing information.
 ```protobuf
 message Response
 { 
@@ -86,8 +87,6 @@ message Response
   enum ResponseMessageType
   {
     TYPE_RESPONSE_QUERY = 1;
-    TYPE_RESPONSE_UPDATE = 2;
-    TYPE_RESPONSE_ERROR = 3;
   }
 
   // message sequence number
@@ -105,8 +104,8 @@ message Response
 }
 ```
 
-###<a name='Python Example'></a> Python Example
-The below Python script sends a Statistic Query Request message to the emulator instance running on *node-1*, targeting the larget Build Id of the largest NEM Id present and prints both the request and response messages:
+###<a name='Low-Level Example'></a> Low-Level Example
+The below script sends a statistic query to the emulator instance running on *node-1*, targeting the largest build id of the largest NEM id present. Both the request and response messages are shown.
 
 ```Python
 #!/usr/bin/env python
@@ -190,244 +189,9 @@ query {
         dValue: 1.00319715808
       }
     }
-    elements {
-      name: "avgProcessAPIQueueWait"
-      value {
-        type: TYPE_ANY_DOUBLE
-        dValue: 55.7486368895
-      }
-    }
-    elements {
-      name: "avgTimedEventLatency"
-      value {
-        type: TYPE_ANY_DOUBLE
-        dValue: 0.0
-      }
-    }
-    elements {
-      name: "avgTimedEventLatencyRatio"
-      value {
-        type: TYPE_ANY_DOUBLE
-        dValue: 0.0
-      }
-    }
-    elements {
-      name: "avgUpstreamProcessingDelay0"
-      value {
-        type: TYPE_ANY_FLOAT
-        fValue: 18.8680000305
-      }
-    }
-    elements {
-      name: "numDownstreamBytesBroadcastGenerated0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numDownstreamBytesBroadcastRx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 11275634
-      }
-    }
-    elements {
-      name: "numDownstreamBytesBroadcastTx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 11275634
-      }
-    }
-    elements {
-      name: "numDownstreamBytesUnicastGenerated0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numDownstreamBytesUnicastRx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numDownstreamBytesUnicastTx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numDownstreamPacketsBroadcastDrop0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numDownstreamPacketsBroadcastGenerated0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numDownstreamPacketsBroadcastRx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 30542
-      }
-    }
-    elements {
-      name: "numDownstreamPacketsBroadcastTx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 30542
-      }
-    }
-    elements {
-      name: "numDownstreamPacketsUnicastDrop0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numDownstreamPacketsUnicastGenerated0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numDownstreamPacketsUnicastRx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numDownstreamPacketsUnicastTx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numUpstreamBytesBroadcastRx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 100110871
-      }
-    }
-    elements {
-      name: "numUpstreamBytesBroadcastTx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 56491811
-      }
-    }
-    elements {
-      name: "numUpstreamBytesUnicastRx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numUpstreamBytesUnicastTx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numUpstreamPacketsBroadcastDrop0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 121678
-      }
-    }
-    elements {
-      name: "numUpstreamPacketsBroadcastRx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 274493
-      }
-    }
-    elements {
-      name: "numUpstreamPacketsBroadcastTx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 152815
-      }
-    }
-    elements {
-      name: "numUpstreamPacketsUnicastDrop0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numUpstreamPacketsUnicastRx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "numUpstreamPacketsUnicastTx0"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "processedConfiguration"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "processedDownstreamControl"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "processedDownstreamPackets"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 30542
-      }
-    }
-    elements {
-      name: "processedEvents"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 1800
-      }
-    }
-    elements {
-      name: "processedTimedEvents"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    elements {
-      name: "processedUpstreamControl"
-      value {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
+
+<<<...additional elements - truncated for tutorial...>>>
+
     elements {
       name: "processedUpstreamPackets"
       value {
@@ -439,7 +203,7 @@ query {
 }
 ```
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
-Using the `emanesh.ControlPortClient` module you can issue the same Statistic Query Request:
+Using the `emanesh.ControlPortClient` module you can issue the same statistic query request.
 ```Python
 #!/usr/bin/env python
 from emanesh import ControlPortClient
@@ -448,13 +212,15 @@ from pprint import pprint
 # create a control port connection to a running emulator instance
 client = ControlPortClient('node-1',47000)
 
-# retrieve the manifest
-manifest  = client.getManifest()
+try:
+    # retrieve the manifest
+    manifest  = client.getManifest()
 
-pprint(client.getStatistic(max([x[0] for x in manifest[max(manifest)]])))
-                        
-# terminate the connection
-client.stop()     
+    pprint(client.getStatistic(max([x[0] for x in manifest[max(manifest)]])))
+
+finally:
+    # terminate the connection
+    client.stop()
 ```
 The above script produces the following output:
 ```
@@ -498,8 +264,7 @@ The above script produces the following output:
  u'processedUpstreamPackets': (278194L, 8)}
 ```
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
-
-Using *emanesh* to issue a statistic query message uses the same message exchange outlined above. The *emanesh* client hides component Build Id mappings from the end user by using the NEM Id and layer type to address specific components.
+Using *emanesh* to issue a statistic query uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
 ```
 # emanesh node-1 get stat 1 transport
 nem 1   transport  avgDownstreamProcessingDelay = 28.9216766357
