@@ -5,7 +5,6 @@ The `emanesh.Manifest` module can be used to process plugin manifest XML and pro
 The following script uses the `emanesh.Manifest` to load all manifest XML found in the [default]( https://github.com/adjacentlink/emane/wiki/EMANE-Shell#-manifest-xml-search-path) installation location.
 
 ```Python
-#!/usr/bin/env python
 import os
 import glob
 from emanesh import Manifest,ManifestException
@@ -52,6 +51,8 @@ if 'emanephy' in info:
     print '-' * 40,'\n','txpower configuration info\n','-' * 40
     pprint(emanephy.getConfigurationInfo('txpower'))
 ```
+[plugin-manifest-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/plugin-manifest-emanesh-api.py)
+
 The above script produces the following output:
 ```
 # ./plugin-manifest-emanesh-api.py
