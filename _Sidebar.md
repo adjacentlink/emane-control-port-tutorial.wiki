@@ -1,6 +1,6 @@
 * [[Home]]
 * [[Transmission Protocol]]
-* [[Manifest|Manifest Query]]
+* [[Emulator Component Discovery|Manifest Query]]
 * Configuration
    * [[Query|Configuration Query]]
    * [[Update|Configuration Update]]
