@@ -1,11 +1,11 @@
-A statistic clear is sent to clear one or more statistics associated with a specified component. A component is specified using its corresponding build id. Names of one or more statistics may be specified. Only statistic elements with the *clearable* property may be cleared. If no statistic names are specified, all of the component’s *clearable* statistic values will be cleared. 
+A statistic clear is sent to clear one or more statistics associated with a specified component. A component is specified using its corresponding build id. Names of one or more statistics may be specified. Only statistics with the *clearable* property may be cleared. If no statistic names are specified, all of the component’s *clearable* statistic values will be cleared. 
 
 ###<a name='Message Specification'></a> Message Specification
 A statistic clear request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_STATISTICCLEAR`. The `Request.update.statisticClear.buildId` must be set to the build id of the target component. The `Request.update.statisticClear.names` list may contain zero or more statistic names to clear. If no statistic element names are specified, all *clearable* statistics will be cleared.
 
 The `Request.sequence` should be set to the next sequence number in the client message stream.
 
-Below is a condensed message definition for a statistic clear. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+Below is a condensed message definition for a statistic clear request. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
 
 ```protobuf
 message Request
@@ -53,7 +53,7 @@ The `Response.sequence` is the server message stream sequence number and the `Re
 
 On a successful update, the update response message indicates completion of the update and contains no additional information.
 
-Below is a condensed message definition for a statistic clear. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification. See [[Handling Errors]] for error response processing information.
+Below is a condensed message definition for a statistic clear response. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification. See [[Handling Errors]] for error response processing information.
 ```protobuf
 message Response
 { 
