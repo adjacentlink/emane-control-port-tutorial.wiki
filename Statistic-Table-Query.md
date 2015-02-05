@@ -47,7 +47,7 @@ message Request
   optional Query query = 3;
 }
 ```
-A statistic table query response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_STATISTICTABLE`. The `Response.query.statisticTable.buildId` is set to the build id of the target component. The `Response.query.statisticTable.tables` list contains zero or more `Response.Query.StatisticTable.Table` entries. Each `Response.Query.StatisticTable.Table` contains a `name`, `rows` list and `labels` list. The `labels` item is a list of column name strings. The `rows` item is a list of `Response.Query.StatisticTable.Row` instances, where each row has a `values` list of `Any` instances.
+A statistic table query response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_STATISTICTABLE`. The `Response.query.statisticTable.buildId` is set to the build id of the target component. The `Response.query.statisticTable.tables` list contains zero or more `Response.Query.StatisticTable.Table` entries. Each `Response.Query.StatisticTable.Table` contains a `name`, `rows` list and `labels` list. The `labels` item is a list of column name strings. The `rows` item is a list of `Response.Query.StatisticTable.Row` instances, where each row has a `values` list of `Any` instances ([[Working with Any Types]]).
 
 The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
 
