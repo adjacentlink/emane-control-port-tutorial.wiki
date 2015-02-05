@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Transmission Protocol]]
+* [[Manifest|Manifest Query]]
 * Configuration
    * [[Query|Configuration Query]]
    * [[Update|Configuration Update]]
