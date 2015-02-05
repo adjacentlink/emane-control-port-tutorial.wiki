@@ -5,7 +5,7 @@ A statistic table query request is a `Request` message with the `Request.type` s
 
 The `Request.sequence` should be set to the next sequence number in the client message stream.
 
-Below is a condensed message definition for a statistic table query. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+Below is a condensed message definition for a statistic table query request. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
 
 ```protobuf
 message Request
@@ -51,7 +51,7 @@ A statistic table query response is a `Response` message with the `Response.type
 
 The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
 
-Below is a condensed message definition for a statistic table query. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification. See [[Handling Errors]] for error response processing information.
+Below is a condensed message definition for a statistic table query response. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification. See [[Handling Errors]] for error response processing information.
 ```protobuf
 message Response
 { 
