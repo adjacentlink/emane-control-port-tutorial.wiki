@@ -109,7 +109,6 @@ message Response
 ###<a name='Low-Level Example'></a> Low-Level Example
 The below script sends a manifest query to the emulator instance running on *node-1*. Both request and response messages are shown.
 ```Python
-#!/usr/bin/env python
 import socket
 from helpers import transaction
 import emanesh.remotecontrolportapi_pb2 as remotecontrolportapi_pb2
@@ -140,6 +139,8 @@ response = transaction(sock,request)
 print '-' * 25,'\n','response\n','-' * 25
 print response
 ```
+[manifest-query.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/manifest-query.py)
+
 The above script produces the following output:
 ```
 $ ./manifest-query.py
@@ -186,7 +187,6 @@ query {
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same manifest query.
 ```Python
-#!/usr/bin/env python
 from emanesh import ControlPortClient
 from pprint import pprint
 
@@ -201,6 +201,8 @@ finally:
     # terminate the connection
     client.stop()
 ```
+[manifest-query-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/manifest-query-emanesh-api.py)
+
 The above script produces the following output:
 ```
 # ./manifest-query-emansh-api.py 
