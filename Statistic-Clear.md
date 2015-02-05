@@ -86,7 +86,6 @@ message Response
 The below script sends a statistic clear request to the emulator instance running on *node-1*, targeting all component statistics. All request and response messages are output.
 
 ```Python
-#!/usr/bin/env python
 import socket
 import helpers 
 import emanesh.remotecontrolportapi_pb2 as remotecontrolportapi_pb2
@@ -128,6 +127,7 @@ for buildId in [component.buildId for layers in manifest.values() for component 
     print '-' * 25,'\n','response\n','-' * 25
     print response
 ```
+[statistic-clear.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/statistic-clear.py)
 
 The above script produces the following output:
 
@@ -202,7 +202,6 @@ update {
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same statistic clear requests.
 ```Python
-#!/usr/bin/env python
 from emanesh import ControlPortClient
 
 # create a control port connection to a running emulator instance
@@ -220,6 +219,7 @@ finally:
     # terminate the connection
     client.stop()
 ```
+[statistic-clear-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/statistic-clear-emanesh-api.py)
 
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
 Using *emanesh* to issue a statistic clear uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
