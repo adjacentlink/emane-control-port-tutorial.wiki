@@ -1,10 +1,12 @@
-The first message a client application should send to the emulator is a *Manifest Query Request*. The control port manifest contains a listing of NEMs and their corresponding components currently running in the emulator. Each component has a unique Build Id. The Build Id is important because it is used to target a control port request at a specific component. A client application will want to maintain a mapping between NEM components and Build Ids.
+A manifest query is sent to the emulator in order to discover the NEMs and their associated components running within an emulator instance. Each component has a unique build id which is used to target components when issuing control port requests. In most situations, a client application will want to maintain a mapping between NEM components and build ids.
 
 ###<a name='Message Specification'></a> Message Specification
 
-A Manifest Query Request is a Request message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_MANIFEST`. The `Request.sequence` should be set to the next sequence number in the client message stream.
+A manifest query request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_MANIFEST`.
 
-Below is a condensed message definition for the Query Request message. For illustrative purposes, only those items relevant to manifest query requests have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+The `Request.sequence` should be set to the next sequence number in the client message stream.
+
+Below is a condensed message definition for a manifest query request. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
 ```protobuf
 message Request
 {
@@ -18,7 +20,6 @@ message Request
   enum RequestMessageType
   {
     TYPE_REQUEST_QUERY = 1;
-    TYPE_REQUEST_UPDATE = 2;
   }
 
   // message sequence number referenced in corresponding
@@ -32,9 +33,12 @@ message Request
   optional Query query = 3;
 }
 ```
-A Manifest Query Response is a Response message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_MANIFEST`. The `Response.sequence` is set to the next sequence number in the server message stream. The `Response.reference` is set to the sequence number of the associated client request.
+A manifest query response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_MANIFEST`. The `Response.query.manifest.nems` is a list of `Response.Query.Manifest.NEM` instances. Each `NEM` instance contains an `id` and a `components` list of `Response.Query.Manifest.NEM.Component` instances. Each `Component` instance contains a `buildid`, `type` and `plugin`.
 
-Below is a condensed message definition for the Manifest Query Response message. For illustrative purposes, only those items relevant to manifest query responses have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
+
+Below is a condensed message definition for a manifest query response. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification. See [[Handling Errors]] for error response processing information.
+
 ```protobuf
 message Response
 { 
@@ -86,8 +90,6 @@ message Response
    enum ResponseMessageType
   {
     TYPE_RESPONSE_QUERY = 1;
-    TYPE_RESPONSE_UPDATE = 2;
-    TYPE_RESPONSE_ERROR = 3;
   }
 
   // message sequence number
@@ -104,9 +106,8 @@ message Response
   optional Query query = 4;
 }
 ```
-###<a name='Python Example'></a> Python Example
-
-The below Python script sends a Manifest Query Request message to the emulator instance running on *node-1* and prints both the request and response messages:
+###<a name='Low-Level Example'></a> Low-Level Example
+The below script sends a manifest query to the emulator instance running on *node-1*. Both request and response messages are shown.
 ```Python
 #!/usr/bin/env python
 import socket
@@ -183,7 +184,7 @@ query {
 ```
 
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
-Using the `emanesh.ControlPortClient` module you can issue the same Manifest Query Request:
+Using the `emanesh.ControlPortClient` module you can issue the same manifest query.
 ```Python
 #!/usr/bin/env python
 from emanesh import ControlPortClient
@@ -192,25 +193,25 @@ from pprint import pprint
 # create a control port connection to a running emulator instance
 client = ControlPortClient('node-1',47000)
 
-# retrieve the manifest and print
-pprint(client.getManifest())
+try:
+    # retrieve the manifest and print
+    pprint(client.getManifest())
 
-# terminate the connection
-client.stop()
+finally:
+    # terminate the connection
+    client.stop()
 ```
-The `ControlPortClient.getManifest()` method returns a dict of NEM Ids mapped to tuple values, where each tuple entry contains the Build Id, type and name of each component comprising the NEM.
-
 The above script produces the following output:
 ```
-$ ./manifest-query-emansh-api.py 
+# ./manifest-query-emansh-api.py 
 {1: ((1, 'TRANSPORT', u'transvirtual'),
      (2, 'MAC', u'ieee80211abgmaclayer'),
      (3, 'PHY', u'emanephy'))}
+
 ```
 
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
-
-Using *emanesh* to issue a manifest query message uses the same message exchange outlined above. The *emanesh* client hides component Build Id mappings from the end user by using the NEM Id and layer type to address specific components.
+Using *emanesh* to issue a manifest query uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
 ```
 $ emanesh node-1 show
 nem 1   transport(transvirtual) mac(ieee80211abgmaclayer) phy(emanephy)
