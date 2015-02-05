@@ -1,5 +1,7 @@
 A statistic clear is sent to clear one or more statistics associated with a specified component. A component is specified using its corresponding build id. Names of one or more statistics may be specified. Only statistics with the *clearable* property may be cleared. If no statistic names are specified, all of the component’s *clearable* statistic values will be cleared. 
 
+See [[Plugin Manifest XML]] for information on determining which statistics are *clearable*.
+
 ###<a name='Message Specification'></a> Message Specification
 A statistic clear request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_STATISTICCLEAR`. The `Request.update.statisticClear.buildId` must be set to the build id of the target component. The `Request.update.statisticClear.names` list may contain zero or more statistic names to clear. If no statistic element names are specified, all *clearable* statistics will be cleared.
 
