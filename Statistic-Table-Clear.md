@@ -1,5 +1,7 @@
 A statistic table clear is sent to clear one or more statistic tables associated with a specified component. A component is specified using its corresponding build id. Names of one or more statistic tables may be specified. Only statistic tables with the *clearable* property may be cleared. If no statistic table names are specified, all of the component’s *clearable* statistic tables will be cleared. 
 
+See [[Plugin Manifest XML]] for information on determining which statistic tables are *clearable*.
+
 ###<a name='Message Specification'></a> Message Specification
 A statistic table clear request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_STATISTICTABLECLEAR`. The `Request.update.statisticTableClear.buildId` must be set to the build id of the target component. The `Request.update.statisticTableClear.names` list may contain zero or more statistic table names to clear. If no statistic table names are specified, all *clearable* statistic tables will be cleared.
 
