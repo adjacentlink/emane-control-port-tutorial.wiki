@@ -1,9 +1,18 @@
-A Log Level Update Request message is sent to change the emulator log level.
+A log level update is sent to change the log level of a running emulator instance.
 
 ###<a name='Message Specification'></a> Message Specification
-A Log Level Update Request is a Request message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_LOGLEVEL`. The `Request.update.logLevel.level` must be set to a value in the range [0,4].
+A log level update request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_LOGLEVEL`. The `Request.update.logLevel.level` must be set to a value in the range [0,4].
 
-Below is a condensed message definition for the Log Level Update Request message. For illustrative purposes, only those items relevant to log level update requests have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+|Log Level | Value |
+|----------|-------|
+| None     | 0     | 
+| Abort    | 1     |
+| Error    | 2     |
+| Info     | 3     |
+| Debug    | 4     |
+
+
+Below is a condensed message definition for a log level update request. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
 
 ```protobuf
 message Request
@@ -25,7 +34,6 @@ message Request
   // Request message types
   enum RequestMessageType
   {
-    TYPE_REQUEST_QUERY = 1;
     TYPE_REQUEST_UPDATE = 2;
   }
 
@@ -40,11 +48,13 @@ message Request
   optional Update update = 4;
 }
 ```
-A Log Level Update Response is a Response message with the `Response.type` set to `TYPE_RESPONSE_UPDATE` and the `Response.update.type` set to `TYPE_UPDATE_LOGLEVEL`.
+A log level update response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_UPDATE` and the `Response.update.type` set to `TYPE_UPDATE_LOGLEVEL`.
 
-The `Response.sequence` is set to the next sequence number in the server message stream. The `Response.reference` is set to the sequence number of the associated client request.
+The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
 
-Below is a condensed message definition for the Log Level Update Response message. For illustrative purposes, only those items relevant to log level update responses have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+On a successful update, the update response message indicates completion of the update and contains no additional information.
+
+Below is a condensed message definition for a log level update response. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification. See [[Handling Errors]] for error response processing information.
 ```protobuf
 message Response
 { 
@@ -56,9 +66,7 @@ message Response
 
   enum ResponseMessageType
   {
-    TYPE_RESPONSE_QUERY = 1;
     TYPE_RESPONSE_UPDATE = 2;
-    TYPE_RESPONSE_ERROR = 3;
   }
 
   // message sequence number
@@ -73,8 +81,8 @@ message Response
 }
 ```
 
-###<a name='Python Example'></a> Python Example
-The below Python script sends a Log Level Update Request message to the emulator instance running on *node-1*, setting the log level to *DEBUG*. All request and response messages are output.
+###<a name='Low-Level Example'></a> Low-Level Example
+The below script sends a log level update to the emulator instance running on *node-1*, setting the log level to *DEBUG*. Both request and response messages are shown.
 
 ```Python
 #!/usr/bin/env python
@@ -138,7 +146,7 @@ update {
 }
 ```
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
-Using the `emanesh.ControlPortClient` module you can issue the Log Level Update Request message:
+Using the `emanesh.ControlPortClient` module you can issue the same log level update.
 ```Python
 #!/usr/bin/env python
 from emanesh import ControlPortClient
@@ -156,8 +164,7 @@ finally:
 ```
 
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
-
-Using *emanesh* to issue a log level update message uses the same message exchange outlined above. 
+Using *emanesh* to issue a log level update uses the same message exchange outlined above. 
 ```
 # emanesh node-1 loglevel 0
 log level updated
