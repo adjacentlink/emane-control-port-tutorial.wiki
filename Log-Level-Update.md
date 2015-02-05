@@ -85,7 +85,6 @@ message Response
 The below script sends a log level update to the emulator instance running on *node-1*, setting the log level to *DEBUG*. Both request and response messages are shown.
 
 ```Python
-#!/usr/bin/env python
 import socket
 import helpers 
 import emanesh.remotecontrolportapi_pb2 as remotecontrolportapi_pb2
@@ -119,6 +118,8 @@ response = helpers.transaction(sock,request)
 print '-' * 25,'\n','response\n','-' * 25
 print response
 ```
+[log-level-update.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/log-level-update.py)
+
 The above script produces the following output:
 
 ```
@@ -148,7 +149,6 @@ update {
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same log level update.
 ```Python
-#!/usr/bin/env python
 from emanesh import ControlPortClient
 
 # create a control port connection to a running emulator instance
@@ -162,6 +162,7 @@ finally:
     # terminate the connection
     client.stop()
 ```
+[log-level-update-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/log-level-update-emanesh-api.py)
 
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
 Using *emanesh* to issue a log level update uses the same message exchange outlined above. 
