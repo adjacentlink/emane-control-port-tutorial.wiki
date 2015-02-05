@@ -1,9 +1,11 @@
-A Configuration Query Request message is sent to retrieve one or more configuration parameter values of a specified component. A component is specified using its corresponding Build Id. Names of one or more configuration parameters may be specified. If no configuration parameter names are specified, all of the component’s configuration parameter values will be returned.
+A configuration query is sent to retrieve one or more configuration parameter values associated with a specified component. A component is specified using its corresponding build id. Names of one or more configuration parameters may be specified. If no configuration parameter names are specified, all of the component’s configuration parameter values will be returned.
 
 ###<a name='Message Specification'></a> Message Specification
-A Configuration Query Request is a Request message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_CONFIGURATION`. The `Request.query.configuration.buildId` must be set to the Build Id of the target component. The `Request.query.configuration.names` list may contain 0 or more configuration parameter names to query. Specifying no names will result in all parameter values being returned. The `Request.sequence` should be set to the next sequence number in the client message stream.
+A configuration query request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_CONFIGURATION`. The `Request.query.configuration.buildId` must be set to the build id of the target component. The `Request.query.configuration.names` list may contain zero or more configuration parameter names to query. Specifying no names will result in all parameter values being returned.
 
-Below is a condensed message definition for the Configuration Query Request message. For illustrative purposes, only those items relevant to configuration query requests have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+The `Request.sequence` should be set to the next sequence number in the client message stream.
+
+Below is a condensed message definition for a configuration query request. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
 
 ```protobuf
 message Request
@@ -32,7 +34,6 @@ message Request
   enum RequestMessageType
   {
     TYPE_REQUEST_QUERY = 1;
-    TYPE_REQUEST_UPDATE = 2;
   }
 
   // message sequence number referenced in corresponding
@@ -46,11 +47,12 @@ message Request
   optional Query query = 3;
 }
 ```
-A Configuration Query Response is a Response message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_CONFIGURATION`. The `Response.query.configuration.buildId` is set to the Build Id of the target component. The `Response.query.configuration.parameters` list contains 0 or more `Response.Query.Configuration.Parameter` entries. Each `Response.Query.Configuration.Parameter` contains a `name` and `values` list of `Any` instances. Configuration parameters may have 0 or more values.
+A configuration query response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_CONFIGURATION`. The `Response.query.configuration.buildId` is set to the build id of the target component. The `Response.query.configuration.parameters` list contains zero or more `Response.Query.Configuration.Parameter` entries. Each `Response.Query.Configuration.Parameter` contains a `name` and `values` list of `Any` instances. Configuration parameters may have one or more values.
 
-The `Response.sequence` is set to the next sequence number in the server message stream. The `Response.reference` is set to the sequence number of the associated client request.
+The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
 
-Below is a condensed message definition for the Configuration Query Response message. For illustrative purposes, only those items relevant to configuration query responses have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+Below is a condensed message definition for a configuration query response . For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification. See [[Handling Errors]] for error response processing information.
+
 ```protobuf
 message Response
 { 
@@ -79,9 +81,6 @@ message Response
     // set to the appropriate Query type
     required QueryMessageType type = 1;
 
-    // must be present when type == TYPE_QUERY_MANIFEST
-    optional Manifest manifest = 2;
-
     // must be present when type == TYPE_RESPONSE_QUERY
     optional Query query = 4;
   }
@@ -89,8 +88,6 @@ message Response
   enum ResponseMessageType
   {
     TYPE_RESPONSE_QUERY = 1;
-    TYPE_RESPONSE_UPDATE = 2;
-    TYPE_RESPONSE_ERROR = 3;
   }
 
   // message sequence number
@@ -108,8 +105,8 @@ message Response
 }
 ```
 
-###<a name='Python Example'></a> Python Example
-The below Python script sends a Configuration Query Request message to the emulator instance running on *node-1*, targeting the lowest Build Id of the lowest NEM Id present and prints both the request and response messages:
+###<a name='Low-Level Example'></a> Low-Level Example
+The below script sends a configuration query request message to the emulator instance running on *node-1*. Both the request and response messages are shown.
 
 ```Python
 #!/usr/bin/env python
@@ -144,15 +141,15 @@ request.query.type = remotecontrolportapi_pb2.TYPE_QUERY_CONFIGURATION
 
 # for this example, set the target build id to the smallest build id
 # component contained in the smallest NEM id running in the emulator
-request.query.configuration.buildId = min([x.buildId for x in manifest[min(manifest)]])
+request.query.configuration.buildId = \
+  min([x.buildId for x in manifest[min(manifest)]])
 
 print '-' * 25,'\n','request\n','-' * 25
 print request
 
 response = transaction(sock,request)
 
-print '-' * 25,'\n','response\n','-' * 25
-print response
+print '-' * 25,'\n','respons
 ```
 The above script produces the following output:
 ```
@@ -193,48 +190,9 @@ query {
         bValue: true
       }
     }
-    parameters {
-      name: "arpmodeenable"
-      values {
-        type: TYPE_ANY_BOOLEAN
-        bValue: true
-      }
-    }
-    parameters {
-      name: "bitrate"
-      values {
-        type: TYPE_ANY_UINT64
-        u64Value: 0
-      }
-    }
-    parameters {
-      name: "broadcastmodeenable"
-      values {
-        type: TYPE_ANY_BOOLEAN
-        bValue: false
-      }
-    }
-    parameters {
-      name: "device"
-      values {
-        type: TYPE_ANY_STRING
-        sValue: "emane0"
-      }
-    }
-    parameters {
-      name: "devicepath"
-      values {
-        type: TYPE_ANY_STRING
-        sValue: "/dev/net/tun"
-      }
-    }
-    parameters {
-      name: "flowcontrolenable"
-      values {
-        type: TYPE_ANY_BOOLEAN
-        bValue: false
-      }
-    }
+
+<<<...additional parameters - truncated for tutorial...>>>
+
     parameters {
       name: "mask"
       values {
@@ -246,7 +204,7 @@ query {
 }
 ```
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
-Using the `emanesh.ControlPortClient` module you can issue the same Configuration Query Request:
+Using the `emanesh.ControlPortClient` module you can issue the same configuration query request.
 ```Python
 #!/usr/bin/env python
 from emanesh import ControlPortClient
@@ -255,13 +213,17 @@ from pprint import pprint
 # create a control port connection to a running emulator instance
 client = ControlPortClient('node-1',47000)
 
-# retrieve the manifest
-manifest  = client.getManifest()
+try:
+    # retrieve the manifest
+    manifest  = client.getManifest()
 
-pprint(client.getConfiguration(min([x[0] for x in manifest[min(manifest)]])))
-                        
-# terminate the connection
-client.stop()
+    # target the smallest build id component contained in the smallest
+    # NEM id running in the emulator
+    pprint(client.getConfiguration(min([x[0] for x in manifest[min(manifest)]])))
+
+finally:                    
+    # terminate the connection
+    client.stop()
 ```
 The above script produces the following output:
 ```
@@ -279,7 +241,7 @@ The above script produces the following output:
 
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
 
-Using *emanesh* to issue a configuration query message uses the same message exchange outlined above. The *emanesh* client hides component Build Id mappings from the end user by using the NEM Id and layer type to address specific components.
+Using *emanesh* to issue a configuration query uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
 ```
 $ emanesh node-1 get config 1 transport
 nem 1   transport  address = 10.100.0.1:0
