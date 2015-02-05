@@ -11,4 +11,5 @@
    * [[Query|Statistic Table Query]]
    * [[Clear|Statistic Table Clear]]
 * [[Changing Log Levels|Log Level Update]]
+* [[Working with Any Types]]
 * [[Handling Errors]]
