@@ -99,7 +99,6 @@ The below script sends a configuration update request to the emulator instance r
 For simplicity, this example uses a cheat to determine the data type associated with the *txpower* configuration parameter. Querying the existing configuration will return the data type of each value. See [[Plugin Manifest XML]] for information on determining which configuration parameters are *running-state modifiable* and what their respective data types are.
 
 ```Python
-#!/usr/bin/env python
 import socket
 import helpers 
 import emanesh.remotecontrolportapi_pb2 as remotecontrolportapi_pb2
@@ -165,6 +164,8 @@ response = helpers.transaction(sock,request)
 print '-' * 25,'\n','response\n','-' * 25
 print response
 ```
+[configuration-update.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/configuration-update.py)
+
 The above script produces the following output:
 
 ```
@@ -198,7 +199,6 @@ type: TYPE_RESPONSE_UPDATE
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same configuration update request.
 ```Python
-#!/usr/bin/env python
 from emanesh import ControlPortClient
 
 # create a control port connection to a running emulator instance
@@ -233,6 +233,7 @@ finally:
     # terminate the connection
     client.stop()
 ```
+[configuration-update-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/configuration-update-emanesh-api.py)
 
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
 
