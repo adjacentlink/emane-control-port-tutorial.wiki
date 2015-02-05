@@ -47,7 +47,7 @@ message Request
   optional Query query = 3;
 }
 ```
-A statistic query response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_STATISTIC`. The `Response.query.statistic.buildId` is set to the build id of the target component. The `Response.query.statistic.elements` list contains 0 or more `Response.Query.Statistic.Element` entries. Each `Response.Query.Statistic.Element` contains a `name` and `value`.
+A statistic query response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_STATISTIC`. The `Response.query.statistic.buildId` is set to the build id of the target component. The `Response.query.statistic.elements` list contains zero or more `Response.Query.Statistic.Element` instances. Each `Response.Query.Statistic.Element` contains a `name` and `value`. The `value` item is an `Any` instance ([[Working with Any Types]]).
 
 The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
 
