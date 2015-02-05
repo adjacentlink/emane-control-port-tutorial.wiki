@@ -18,6 +18,11 @@ The Control Port supports the following features:
 
 All Control Port requests are transactional. Either an entire request is processed without error or the state of the emulator remains unchanged.
 
+###<a name='Using This Tutorial'></a> Using This Tutorial
+It is recommended that the first time you proceed though this tutorial you follow the topic order listed in the sidebar. Each topic can be referenced individually and contains links to relevant information found on other pages.
+
+You are encouraged to clone the *emane-control-port-tutorial* [git repo](https://github.com/adjacentlink/emane-control-port-tutorial) in order to experiment with the example scripts.
+
 ###<a name='Additional Resources'></a> Additional Resources
 
 More information on EMANE can be found on the project [wiki](https://github.com/adjacentlink/emane/wiki).
