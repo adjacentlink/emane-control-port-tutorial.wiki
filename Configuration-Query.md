@@ -47,7 +47,7 @@ message Request
   optional Query query = 3;
 }
 ```
-A configuration query response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_CONFIGURATION`. The `Response.query.configuration.buildId` is set to the build id of the target component. The `Response.query.configuration.parameters` list contains zero or more `Response.Query.Configuration.Parameter` entries. Each `Response.Query.Configuration.Parameter` contains a `name` and `values` list of `Any` instances. Configuration parameters may have one or more values.
+A configuration query response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_CONFIGURATION`. The `Response.query.configuration.buildId` is set to the build id of the target component. The `Response.query.configuration.parameters` list contains zero or more `Response.Query.Configuration.Parameter` entries. Each `Response.Query.Configuration.Parameter` contains a `name` and `values` list of `Any` instances ([[Working with Any Types]]). Configuration parameters may have one or more values.
 
 The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
 
