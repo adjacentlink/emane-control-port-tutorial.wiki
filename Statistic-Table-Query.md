@@ -1,9 +1,11 @@
-A Statistic Table Query Request message is sent to retrieve one or more statistic tables of a specified component. A component is specified using its corresponding Build Id. Names of one or more statistic tables may be specified. If no statistic table names are specified, all of the component’s statistic tables will be returned.
+A statistic table query is sent to retrieve one or more statistic tables associated with a specified component. A component is specified using its corresponding build id. Names of zero or more statistic tables may be specified. If no statistic table names are specified, all of the component’s statistic tables will be returned.
 
 ###<a name='Message Specification'></a> Message Specification
-A Statistic Table Query Request is a Request message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_STATISTICTABLE`. The `Request.query.statisticTable.buildId` must be set to the Build Id of the target component. The `Request.query.statisticTable.names` list may contain 0 or more statistic table names to query. Specifying no names will result in all tables being returned. The `Request.sequence` should be set to the next sequence number in the client message stream.
+A statistic table query request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_STATISTICTABLE`. The `Request.query.statisticTable.buildId` must be set to the build id of the target component. The `Request.query.statisticTable.names` list may contain zero or more statistic table names to query. Specifying no names will result in all tables being returned.
 
-Below is a condensed message definition for the Statistic Table Query Request message. For illustrative purposes, only those items relevant to statistic table query requests have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+The `Request.sequence` should be set to the next sequence number in the client message stream.
+
+Below is a condensed message definition for a statistic table query. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
 
 ```protobuf
 message Request
@@ -32,7 +34,6 @@ message Request
   enum RequestMessageType
   {
     TYPE_REQUEST_QUERY = 1;
-    TYPE_REQUEST_UPDATE = 2;
   }
 
   // message sequence number referenced in corresponding
@@ -46,11 +47,11 @@ message Request
   optional Query query = 3;
 }
 ```
-A Statistic Table Query Response is a Response message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_STATISTICTABLE`. The `Response.query.statisticTable.buildId` is set to the Build Id of the target component. The `Response.query.statisticTable.tables` list contains 0 or more `Response.Query.StatisticTable.Table` entries. Each `Response.Query.StatisticTable.Table` contains a `name`, `rows` list and `labels` list. The `labels` item is a list of column name strings. The `rows` item is a list of `Response.Query.StatisticTable.Row` instances, where each row has a `values` list of `Any` instances.
+A statistic table query response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_QUERY` and the `Response.query.type` set to `TYPE_QUERY_STATISTICTABLE`. The `Response.query.statisticTable.buildId` is set to the build id of the target component. The `Response.query.statisticTable.tables` list contains zero or more `Response.Query.StatisticTable.Table` entries. Each `Response.Query.StatisticTable.Table` contains a `name`, `rows` list and `labels` list. The `labels` item is a list of column name strings. The `rows` item is a list of `Response.Query.StatisticTable.Row` instances, where each row has a `values` list of `Any` instances.
 
-The `Response.sequence` is set to the next sequence number in the server message stream. The `Response.reference` is set to the sequence number of the associated client request.
+The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
 
-Below is a condensed message definition for the Statistic Table Query Response message. For illustrative purposes, only those items relevant to statistic query responses have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+Below is a condensed message definition for a statistic table query. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification. See [[Handling Errors]] for error response processing information.
 ```protobuf
 message Response
 { 
@@ -95,8 +96,6 @@ message Response
   enum ResponseMessageType
   {
     TYPE_RESPONSE_QUERY = 1;
-    TYPE_RESPONSE_UPDATE = 2;
-    TYPE_RESPONSE_ERROR = 3;
   }
 
   // message sequence number
@@ -114,8 +113,8 @@ message Response
 }
 ```
 
-###<a name='Python Example'></a> Python Example
-The below Python script sends a Statistic Table Query Request message to the emulator instance running on *node-1*, targeting the larget Build Id of the largest NEM Id present and prints both the request and response messages:
+###<a name='Low-Level Example'></a> Low-Level Example
+The below script sends a statistic table query to the emulator instance running on *node-1*, targeting the largest build id of the largest NEM id present. Both the request and response messages are shown.
 
 ```Python
 #!/usr/bin/env python
@@ -150,7 +149,8 @@ request.query.type = remotecontrolportapi_pb2.TYPE_QUERY_STATISTICTABLE
 
 # for this example, set the target build id to the smallest build id
 # component contained in the smallest NEM id running in the emulator
-request.query.statisticTable.buildId = max([x.buildId for x in manifest[max(manifest)]])
+request.query.statisticTable.buildId = \
+  max([x.buildId for x in manifest[max(manifest)]])
 
 # query for two tables
 request.query.statisticTable.names.append('BroadcastPacketAcceptTable0')
@@ -216,7 +216,7 @@ query {
         }
       }
   
-<<<..additional rows - truncated for tutorial...>>>
+<<<...additional rows - truncated for tutorial...>>>
 
       labels: "NEM"
       labels: "Num Pkts Tx"
@@ -253,7 +253,7 @@ query {
 }
 ```
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
-Using the `emanesh.ControlPortClient` module you can issue the same Statistic Table Query Request:
+Using the `emanesh.ControlPortClient` module you can issue the same statistic table query.
 ```Python
 #!/usr/bin/env python
 from emanesh import ControlPortClient
@@ -262,15 +262,17 @@ from pprint import pprint
 # create a control port connection to a running emulator instance
 client = ControlPortClient('node-1',47000)
 
-# retrieve the manifest
-manifest  = client.getManifest()
+try:
+    # retrieve the manifest
+    manifest  = client.getManifest()
 
-pprint(client.getStatisticTable(max([x[0] for x in manifest[max(manifest)]]),
-                                ('BroadcastPacketAcceptTable0',
-                                 'EventReceptionTable')))
-                        
-# terminate the connection
-client.stop()
+    pprint(client.getStatisticTable(max([x[0] for x in manifest[max(manifest)]]),
+                                    ('BroadcastPacketAcceptTable0',
+                                     'EventReceptionTable')))
+
+finally:
+    # terminate the connection
+    client.stop()
 ```
 The above script produces the following output:
 ```
@@ -290,41 +292,9 @@ The above script produces the following output:
                                     (0L, 8),
                                     (37481L, 8),
                                     (13867391L, 8)),
-                                   ((3, 4),
-                                    (0L, 8),
-                                    (0L, 8),
-                                    (37490L, 8),
-                                    (13860782L, 8)),
-                                   ((4, 4),
-                                    (0L, 8),
-                                    (0L, 8),
-                                    (37470L, 8),
-                                    (13850902L, 8)),
-                                   ((5, 4),
-                                    (0L, 8),
-                                    (0L, 8),
-                                    (37458L, 8),
-                                    (13847038L, 8)),
-                                   ((6, 4),
-                                    (0L, 8),
-                                    (0L, 8),
-                                    (37442L, 8),
-                                    (13841102L, 8)),
-                                   ((7, 4),
-                                    (0L, 8),
-                                    (0L, 8),
-                                    (126L, 8),
-                                    (47922L, 8)),
-                                   ((8, 4),
-                                    (0L, 8),
-                                    (0L, 8),
-                                    (130L, 8),
-                                    (49578L, 8)),
-                                   ((9, 4),
-                                    (0L, 8),
-                                    (0L, 8),
-                                    (135L, 8),
-                                    (51739L, 8)),
+
+<<<...additional rows - truncated for tutorial...>>>
+
                                    ((10, 4),
                                     (0L, 8),
                                     (0L, 8),
@@ -334,8 +304,7 @@ The above script produces the following output:
                           (((100, 4), (900L, 8)), ((101, 4), (900L, 8))))}
 ```
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
-
-Using *emanesh* to issue a statistic table query message uses the same message exchange outlined above. The *emanesh* client hides component Build Id mappings from the end user by using the NEM Id and layer type to address specific components.
+Using *emanesh* to issue a statistic table query uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
 ```
 # emanesh node-1 get table 1 phy BroadcastPacketAcceptTable0 EventReceptionTable
 nem 1   phy BroadcastPacketAcceptTable0
