@@ -1,9 +1,11 @@
-A Statistic Clear Update Request message is sent to clear one or more statistic elements of a specified component. A component is specified using its corresponding Build Id. One or more configuration parameters must be specified. Only statistic elements with the *clearable* property may be cleared.
+A statistic clear is sent to clear one or more statistics associated with a specified component. A component is specified using its corresponding build id. Names of one or more statistics may be specified. Only statistic elements with the *clearable* property may be cleared. If no statistic names are specified, all of the component’s *clearable* statistic values will be cleared. 
 
 ###<a name='Message Specification'></a> Message Specification
-A Statistic Clear Update Request is a Request message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_STATISTICCLEAR`. The `Request.update.statisticClear.buildId` must be set to the Build Id of the target component. The `Request.update.statisticClear.names` list may contain zero or more statistic element names to clear. If no statistic element names are specified, all *clearable* statistics will be cleared.
+A statistic clear request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_STATISTICCLEAR`. The `Request.update.statisticClear.buildId` must be set to the build id of the target component. The `Request.update.statisticClear.names` list may contain zero or more statistic names to clear. If no statistic element names are specified, all *clearable* statistics will be cleared.
 
-Below is a condensed message definition for the Statistic Clear Update Request message. For illustrative purposes, only those items relevant to statistic clear update requests have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+The `Request.sequence` should be set to the next sequence number in the client message stream.
+
+Below is a condensed message definition for a statistic clear. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
 
 ```protobuf
 message Request
@@ -31,7 +33,6 @@ message Request
   // Request message types
   enum RequestMessageType
   {
-    TYPE_REQUEST_QUERY = 1;
     TYPE_REQUEST_UPDATE = 2;
   }
 
@@ -46,11 +47,13 @@ message Request
   optional Update update = 4;
 }
 ```
-A Statistic Clear Update Response is a Response message with the `Response.type` set to `TYPE_RESPONSE_UPDATE` and the `Response.update.type` set to `TYPE_UPDATE_STATISTICCLEAR`. The `Response.update.statisticClear.buildId` is set to the Build Id of the target component.
+A statistic clear response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_UPDATE` and the `Response.update.type` set to `TYPE_UPDATE_STATISTICCLEAR`. The `Response.update.statisticClear.buildId` is set to the build id of the target component.
 
-The `Response.sequence` is set to the next sequence number in the server message stream. The `Response.reference` is set to the sequence number of the associated client request.
+The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
 
-Below is a condensed message definition for the Statistic Clear Update Response message. For illustrative purposes, only those items relevant to statistic clear update responses have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
+On a successful update, the update response message indicates completion of the update and contains no additional information.
+
+Below is a condensed message definition for a statistic clear. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification. See [[Handling Errors]] for error response processing information.
 ```protobuf
 message Response
 { 
@@ -62,9 +65,7 @@ message Response
 
   enum ResponseMessageType
   {
-    TYPE_RESPONSE_QUERY = 1;
     TYPE_RESPONSE_UPDATE = 2;
-    TYPE_RESPONSE_ERROR = 3;
   }
 
   // message sequence number
@@ -79,8 +80,8 @@ message Response
 }
 ```
 
-###<a name='Python Example'></a> Python Example
-The below Python script sends Statistic Clear Update Request messages to the emulator instance running on *node-1*, targeting all component statistics. All request and response messages are output.
+###<a name='Low-Level Example'></a> Low-Level Example
+The below script sends a statistic clear request to the emulator instance running on *node-1*, targeting all component statistics. All request and response messages are output.
 
 ```Python
 #!/usr/bin/env python
@@ -125,6 +126,7 @@ for buildId in [component.buildId for layers in manifest.values() for component 
     print '-' * 25,'\n','response\n','-' * 25
     print response
 ```
+
 The above script produces the following output:
 
 ```
@@ -196,7 +198,7 @@ update {
 }
 ```
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
-Using the `emanesh.ControlPortClient` module you can issue the same Statistic Clear Update Requests:
+Using the `emanesh.ControlPortClient` module you can issue the same statistic clear requests.
 ```Python
 #!/usr/bin/env python
 from emanesh import ControlPortClient
@@ -218,8 +220,7 @@ finally:
 ```
 
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
-
-Using *emanesh* to issue a statistic clear update message uses the same message exchange outlined above. The *emanesh* client hides component Build Id mappings from the end user by using the NEM Id and layer type to address specific components.
+Using *emanesh* to issue a statistic clear uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
 ```
 # emanesh node-1 clear stat '*' all
 nem 1   transport  statistics cleared
