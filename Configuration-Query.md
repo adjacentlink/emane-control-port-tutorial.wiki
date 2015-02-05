@@ -109,7 +109,6 @@ message Response
 The below script sends a configuration query request message to the emulator instance running on *node-1*. Both the request and response messages are shown.
 
 ```Python
-#!/usr/bin/env python
 import socket
 from helpers import transaction,getManifest
 import emanesh.remotecontrolportapi_pb2 as remotecontrolportapi_pb2
@@ -149,8 +148,10 @@ print request
 
 response = transaction(sock,request)
 
-print '-' * 25,'\n','respons
+print '-' * 25,'\n','response
 ```
+[configuration-query.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/configuration-query.py)
+
 The above script produces the following output:
 ```
 $ ./configuration-query.py
@@ -206,7 +207,6 @@ query {
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same configuration query request.
 ```Python
-#!/usr/bin/env python
 from emanesh import ControlPortClient
 from pprint import pprint
 
@@ -225,6 +225,8 @@ finally:
     # terminate the connection
     client.stop()
 ```
+[configuration-query-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/configuration-query-emanesh-api.py)
+
 The above script produces the following output:
 ```
 # ./configuration-query-emanesh-api.py
