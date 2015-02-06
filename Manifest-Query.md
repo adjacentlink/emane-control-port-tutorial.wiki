@@ -1,4 +1,5 @@
-A manifest query is sent to the emulator in order to discover the NEMs and their associated components running within an emulator instance. Each component has a unique build id which is used to target components when issuing control port requests. In most situations, a client application will want to maintain a mapping between NEM components and build ids.
+A manifest query is sent to the emulator to discover the NEMs and their associated components running within an emulator instance. Each component has a unique build id which is used to target components when issuing control port requests. In most situations, a client application will want to maintain a mapping
+between NEM components and build ids.
 
 ###<a name='Message Specification'></a> Message Specification
 
