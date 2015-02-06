@@ -83,7 +83,7 @@ message Response
 ```
 
 ###<a name='Low-Level Example'></a> Low-Level Example
-The below script sends a statistic clear request to the emulator instance running on *node-1*, targeting all component statistics. All request and response messages are output.
+The below script sends a statistic clear request to the emulator instance running on *node-1*, targeting all component statistics. Output from all request and response messages are shown.
 
 ```Python
 import socket
