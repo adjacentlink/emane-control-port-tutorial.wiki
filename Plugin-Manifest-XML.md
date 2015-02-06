@@ -1,6 +1,6 @@
 A plugin manifest XML file can be [generated](https://github.com/adjacentlink/emane-tutorial/wiki/Demonstration-2#activity-2---demystifying-the-emane-shell) for every EMANE plugin. Plugin manifest XML provides information useful to applications that interact with EMANE.
 
-The `emanesh.Manifest` module can be used to process plugin manifest XML and provides accessor methods to access plugin configuration, statistic and statistic table information. The information includes which configuration parameters are *running-state modifiable* and which statistics and statistic tables are *clearable*. Descriptions, data types and ranges are also detailed.
+The `emanesh.Manifest` module can be used to process plugin manifest XML and provides accessor methods for plugin configuration, statistic and statistic table information. The information includes which configuration parameters are *running-state modifiable* and which statistics and statistic tables are *clearable*. Descriptions, data types and ranges are also detailed.
 
 The following script uses the `emanesh.Manifest` to load all manifest XML found in the [default]( https://github.com/adjacentlink/emane/wiki/EMANE-Shell#-manifest-xml-search-path) installation location.
 
