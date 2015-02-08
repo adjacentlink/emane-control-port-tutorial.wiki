@@ -1,4 +1,4 @@
-The *emane-control-port-tutorial* is a deep-dive into understanding how to interface with the [EMANE](https://github.com/adjacentlink/emane/wiki) Control Port. If you wish to run the examples in this tutorial, you can install the [EMANE Tutorial](https://github.com/adjacentlink/emane-tutorial) along with all of its dependencies and run any of the demonstrations.
+The *emane-control-port-tutorial* is a deep-dive into understanding how to interface with the [EMANE](https://github.com/adjacentlink/emane/wiki) Control Port. If you wish to run the examples in this tutorial, you can install the [EMANE Tutorial](https://github.com/adjacentlink/emane-tutorial) along with all of its dependencies and run [demonstration 3](https://github.com/adjacentlink/emane-tutorial/wiki/Demonstration-3).
 
 ###<a name='Introduction'></a> Introduction
 
