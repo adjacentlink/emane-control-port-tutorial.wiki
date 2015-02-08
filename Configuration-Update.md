@@ -99,9 +99,16 @@ The below script sends a configuration update request to the emulator instance r
 For simplicity, this example uses a cheat to determine the data type associated with the *txpower* configuration parameter. Querying the existing configuration will return the data type of each value. See [[Plugin Manifest XML]] for information on determining which configuration parameters are *running-state modifiable* and what their respective data types are.
 
 ```Python
+import sys
 import socket
 import helpers 
 import emanesh.remotecontrolportapi_pb2 as remotecontrolportapi_pb2
+
+# optionally specify the txpower value
+if len(sys.argv) > 1:
+    txPowerdBm = float(sys.argv[1])
+else:
+    txPowerdBm = 30
 
 # create a socket
 sock = socket.socket()  
@@ -154,7 +161,7 @@ parameter.name = 'txpower'
 any = parameter.values.add()
 
 # set the Any value and type
-helpers.toAny(any,30, configurationTypes['txpower'])
+helpers.toAny(any,txPowerdBm, configurationTypes['txpower'])
     
 print '-' * 25,'\n','request\n','-' * 25
 print request
@@ -199,7 +206,14 @@ type: TYPE_RESPONSE_UPDATE
 ###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same configuration update request.
 ```Python
+import sys
 from emanesh import ControlPortClient
+
+# optionally specify the txpower value
+if len(sys.argv) > 1:
+    txPowerdBm = float(sys.argv[1])
+else:
+    txPowerdBm = 30
 
 # create a control port connection to a running emulator instance
 client = ControlPortClient('node-1',47000)
@@ -227,7 +241,7 @@ try:
     # update the phy rxpower setting - updateConfiguration wants a
     # list of (name,data type,values) entries
     client.updateConfiguration(phyLayerBuildId,
-                               (('txpower',parameterType['txpower'],(30,)),))
+                               (('txpower',parameterType['txpower'],(txPowerdBm,)),))
 
 finally:
     # terminate the connection
