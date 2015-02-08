@@ -17,6 +17,8 @@ Below is a condensed message definition for a log level update request. For illu
 ```protobuf
 message Request
 {
+ message Update
+  {
     // Set the log level
     message LogLevel
     {
