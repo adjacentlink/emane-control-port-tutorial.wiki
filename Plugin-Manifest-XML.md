@@ -127,4 +127,6 @@ txpower configuration info
  'values': ['0.000000']}
 ```
 
-Plugin manifest XML is not to be confused with a Control Port [[manifest query|Manifest Query]]. The Control Port manifest query returns information about the NEMs that are running within the emulator and the components that compose them. The `Response.Query.Manifest.NEM.Component.plugin` string contains the name of the plugin. That name will match the name returned by `emanesh.Manifest.getName()` for a `Manifest` instance loaded with the respective plugin XML, thus providing the necessary mapping for client applications 
+Plugin manifest XML is not to be confused with a Control Port [[manifest query|Manifest Query]]. The Control Port manifest query returns information about the NEMs that are running within the emulator and the components that compose them.
+
+The `Response.Query.Manifest.NEM.Component.plugin` field of the query response contains the name of the plugin. That name will match the name returned by `emanesh.Manifest.getName()` for a loaded manifest XML file, providing the necessary mapping for client applications.
