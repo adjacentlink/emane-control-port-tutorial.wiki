@@ -8,7 +8,9 @@ The `Response.sequence` is the server message stream sequence number and the `Re
 Below is a condensed message definition for an error response. For illustrative purposes, only relevant items have been shown. See [remotecontrolportapi.proto](https://github.com/adjacentlink/emane/blob/master/src/libemane/remotecontrolportapi.proto) for the full specification.
 ```protobuf
 message Response
-{ 
+{
+  message Error
+  {
     // error type
     required ErrorType type = 1;
 
