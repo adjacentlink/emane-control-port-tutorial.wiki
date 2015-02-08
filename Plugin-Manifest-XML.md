@@ -41,11 +41,11 @@ if 'emanephy' in info:
     print
 
     print '-' * 40,'\n','clearable statistics\n','-' * 40
-    pprint(emanephy.getClearableStatistics())
+    pprint(sorted(emanephy.getClearableStatistics()))
     print
     
     print '-' * 40,'\n','clearable tables\n','-' * 40
-    pprint(emanephy.getClearableTables())
+    pprint(sorted(emanephy.getClearableTables()))
     print
 
     print '-' * 40,'\n','txpower configuration info\n','-' * 40
@@ -64,52 +64,52 @@ running-state modificable configuration
 ---------------------------------------- 
 clearable statistics
 ----------------------------------------
-['processedDownstreamPackets',
- 'processedUpstreamControl',
- 'numDownstreamPacketsUnicastRx0',
- 'numDownstreamBytesUnicastGenerated0',
- 'numUpstreamBytesBroadcastTx0',
- 'processedTimedEvents',
- 'numUpstreamBytesBroadcastRx0',
- 'numDownstreamPacketsBroadcastGenerated0',
- 'avgDownstreamProcessingDelay0',
- 'numDownstreamPacketsBroadcastRx0',
- 'avgProcessAPIQueueWait',
- 'processedConfiguration',
- 'numUpstreamPacketsBroadcastRx0',
- 'avgTimedEventLatencyRatio',
- 'numDownstreamBytesBroadcastTx0',
- 'processedUpstreamPackets',
- 'numUpstreamBytesUnicastRx0',
- 'numUpstreamPacketsBroadcastTx0',
- 'numDownstreamBytesUnicastTx0',
- 'avgUpstreamProcessingDelay0',
- 'numDownstreamPacketsUnicastGenerated0',
- 'numDownstreamBytesUnicastRx0',
- 'numDownstreamPacketsBroadcastDrop0',
- 'processedDownstreamControl',
- 'numDownstreamPacketsUnicastTx0',
- 'numDownstreamBytesBroadcastRx0',
+['avgDownstreamProcessingDelay0',
  'avgProcessAPIQueueDepth',
- 'numUpstreamBytesUnicastTx0',
- 'numUpstreamPacketsUnicastRx0',
- 'processedEvents',
- 'numDownstreamBytesBroadcastGenerated0',
+ 'avgProcessAPIQueueWait',
  'avgTimedEventLatency',
+ 'avgTimedEventLatencyRatio',
+ 'avgUpstreamProcessingDelay0',
+ 'numDownstreamBytesBroadcastGenerated0',
+ 'numDownstreamBytesBroadcastRx0',
+ 'numDownstreamBytesBroadcastTx0',
+ 'numDownstreamBytesUnicastGenerated0',
+ 'numDownstreamBytesUnicastRx0',
+ 'numDownstreamBytesUnicastTx0',
+ 'numDownstreamPacketsBroadcastDrop0',
+ 'numDownstreamPacketsBroadcastGenerated0',
+ 'numDownstreamPacketsBroadcastRx0',
  'numDownstreamPacketsBroadcastTx0',
  'numDownstreamPacketsUnicastDrop0',
+ 'numDownstreamPacketsUnicastGenerated0',
+ 'numDownstreamPacketsUnicastRx0',
+ 'numDownstreamPacketsUnicastTx0',
+ 'numUpstreamBytesBroadcastRx0',
+ 'numUpstreamBytesBroadcastTx0',
+ 'numUpstreamBytesUnicastRx0',
+ 'numUpstreamBytesUnicastTx0',
  'numUpstreamPacketsBroadcastDrop0',
+ 'numUpstreamPacketsBroadcastRx0',
+ 'numUpstreamPacketsBroadcastTx0',
+ 'numUpstreamPacketsUnicastDrop0',
+ 'numUpstreamPacketsUnicastRx0',
  'numUpstreamPacketsUnicastTx0',
- 'numUpstreamPacketsUnicastDrop0']
+ 'processedConfiguration',
+ 'processedDownstreamControl',
+ 'processedDownstreamPackets',
+ 'processedEvents',
+ 'processedTimedEvents',
+ 'processedUpstreamControl',
+ 'processedUpstreamPackets']
 
 ---------------------------------------- 
 clearable tables
 ----------------------------------------
 ['BroadcastPacketAcceptTable0',
- 'UnicastPacketDropTable0',
- 'EventReceptionTable',
  'BroadcastPacketDropTable0',
- 'UnicastPacketAcceptTable0']
+ 'EventReceptionTable',
+ 'UnicastPacketAcceptTable0',
+ 'UnicastPacketDropTable0']
 
 ---------------------------------------- 
 txpower configuration info
