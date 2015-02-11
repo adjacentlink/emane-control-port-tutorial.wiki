@@ -64,7 +64,7 @@ This tutorial includes a sample input file that increases the *txpower* of all n
 60.0 10.99.0.9:47000 emanesh set config * phy txpower=37
 60.0 10.99.0.10:47000 emanesh set config * phy txpower=37
 ```
-[commands.eel](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/commands.eel)
+[commands.eel](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/commands.eel)
 
 Running `emanecommand-eel` with the above input produces the following output:
 ```

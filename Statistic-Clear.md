@@ -127,7 +127,7 @@ for buildId in [component.buildId for layers in manifest.values() for component 
     print '-' * 25,'\n','response\n','-' * 25
     print response
 ```
-[statistic-clear.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/statistic-clear.py)
+[statistic-clear.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/statistic-clear.py)
 
 The above script produces the following output:
 
@@ -219,7 +219,7 @@ finally:
     # terminate the connection
     client.stop()
 ```
-[statistic-clear-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/statistic-clear-emanesh-api.py)
+[statistic-clear-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/statistic-clear-emanesh-api.py)
 
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
 Using *emanesh* to issue a statistic clear uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.

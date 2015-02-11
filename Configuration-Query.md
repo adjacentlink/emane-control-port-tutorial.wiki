@@ -150,7 +150,7 @@ response = transaction(sock,request)
 
 print '-' * 25,'\n','response
 ```
-[configuration-query.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/configuration-query.py)
+[configuration-query.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/configuration-query.py)
 
 The above script produces the following output:
 ```
@@ -225,7 +225,7 @@ finally:
     # terminate the connection
     client.stop()
 ```
-[configuration-query-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/configuration-query-emanesh-api.py)
+[configuration-query-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/configuration-query-emanesh-api.py)
 
 The above script produces the following output:
 ```

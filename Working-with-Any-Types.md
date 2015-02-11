@@ -127,7 +127,7 @@ def toAny(any,value,valueType):
 
     return any
 ```
-[helpers.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/helpers.py)
+[helpers.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/helpers.py)
 
 The `emanesh.ControlPortClient` module will convert `Any` instances when returning them as part of [configuration](https://github.com/adjacentlink/emane-control-port-tutorial/wiki/Configuration-Query#-emane-shell-module-example), [statistic](https://github.com/adjacentlink/emane-control-port-tutorial/wiki/Statistic-Query#-emane-shell-module-example) and [statistic table](https://github.com/adjacentlink/emane-control-port-tutorial/wiki/Statistic-Table-Query#-emane-shell-module-example) queries. The converted values use a *2-tuple* representation: (\<value\>,\<type\>).
 

@@ -51,7 +51,7 @@ if 'emanephy' in info:
     print '-' * 40,'\n','txpower configuration info\n','-' * 40
     pprint(emanephy.getConfigurationInfo('txpower'))
 ```
-[plugin-manifest-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/plugin-manifest-emanesh-api.py)
+[plugin-manifest-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/plugin-manifest-emanesh-api.py)
 
 The above script produces the following output:
 ```

@@ -149,7 +149,7 @@ response = transaction(sock,request)
 print '-' * 25,'\n','response\n','-' * 25
 print response
 ```
-[statistic-query.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/statistic-query.py)
+[statistic-query.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/statistic-query.py)
 
 The above script produces the following output:
 ```
@@ -222,7 +222,7 @@ finally:
     # terminate the connection
     client.stop()
 ```
-[statistic-query-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/statistic-query-emanesh-api.py)
+[statistic-query-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/statistic-query-emanesh-api.py)
 
 The above script produces the following output:
 ```

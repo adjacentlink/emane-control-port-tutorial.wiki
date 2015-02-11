@@ -171,7 +171,7 @@ response = helpers.transaction(sock,request)
 print '-' * 25,'\n','response\n','-' * 25
 print response
 ```
-[configuration-update.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/configuration-update.py)
+[configuration-update.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/configuration-update.py)
 
 The above script produces the following output:
 
@@ -247,7 +247,7 @@ finally:
     # terminate the connection
     client.stop()
 ```
-[configuration-update-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/configuration-update-emanesh-api.py)
+[configuration-update-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/configuration-update-emanesh-api.py)
 
 ###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
 

@@ -84,7 +84,7 @@ response = helpers.transaction(sock,request)
 print '-' * 25,'\n','response\n','-' * 25
 print response
 ```
-[statistic-clear-error.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/statistic-clear-error.py)
+[statistic-clear-error.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/statistic-clear-error.py)
 
 The above script produces the following output:
 ```
@@ -135,7 +135,7 @@ finally:
     # terminate the connection
     client.stop()
 ```
-[statistic-clear-error-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/statistic-clear-error-emanesh-api.py)
+[statistic-clear-error-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/statistic-clear-error-emanesh-api.py)
 
 The above script produces the following output:
 ```

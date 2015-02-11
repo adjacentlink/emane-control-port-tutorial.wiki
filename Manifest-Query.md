@@ -140,7 +140,7 @@ response = transaction(sock,request)
 print '-' * 25,'\n','response\n','-' * 25
 print response
 ```
-[manifest-query.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/manifest-query.py)
+[manifest-query.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/manifest-query.py)
 
 The above script produces the following output:
 ```
@@ -202,7 +202,7 @@ finally:
     # terminate the connection
     client.stop()
 ```
-[manifest-query-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/develop/examples/manifest-query-emanesh-api.py)
+[manifest-query-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/manifest-query-emanesh-api.py)
 
 The above script produces the following output:
 ```
