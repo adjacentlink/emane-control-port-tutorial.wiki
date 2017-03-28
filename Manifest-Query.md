@@ -1,7 +1,7 @@
 A manifest query is sent to the emulator to discover the NEMs and their associated components running within an emulator instance. Each component has a unique build id which is used to target components when issuing control port requests. In most situations, a client application will want to maintain a mapping
 between NEM components and build ids.
 
-###<a name='Message Specification'></a> Message Specification
+### Message Specification
 
 A manifest query request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_MANIFEST`.
 
@@ -107,7 +107,7 @@ message Response
   optional Query query = 4;
 }
 ```
-###<a name='Low-Level Example'></a> Low-Level Example
+### Low-Level Example
 The below script sends a manifest query to the emulator instance running on *node-1*. Both request and response messages are shown.
 ```Python
 import socket
@@ -185,7 +185,7 @@ query {
 }
 ```
 
-###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
+### EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same manifest query.
 ```Python
 from emanesh import ControlPortClient
@@ -213,7 +213,7 @@ The above script produces the following output:
 
 ```
 
-###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
+### EMANE Shell Command Example
 Using *emanesh* to issue a manifest query uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
 ```
 $ emanesh node-1 show

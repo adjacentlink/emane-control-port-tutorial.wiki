@@ -1,6 +1,6 @@
 A configuration query is sent to retrieve one or more configuration parameter values associated with a specified component. A component is specified using its corresponding build id. Names of one or more configuration parameters may be specified. If no configuration parameter names are specified, all of the component’s configuration parameter values will be returned.
 
-###<a name='Message Specification'></a> Message Specification
+### Message Specification
 A configuration query request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_CONFIGURATION`. The `Request.query.configuration.buildId` must be set to the build id of the target component. The `Request.query.configuration.names` list may contain zero or more configuration parameter names to query. Specifying no names will result in all parameter values being returned.
 
 The `Request.sequence` should be set to the next sequence number in the client message stream.
@@ -105,7 +105,7 @@ message Response
 }
 ```
 
-###<a name='Low-Level Example'></a> Low-Level Example
+### Low-Level Example
 The below script sends a configuration query request message to the emulator instance running on *node-1*. Both the request and response messages are shown.
 
 ```Python
@@ -204,7 +204,7 @@ query {
   }
 }
 ```
-###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
+### EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same configuration query request.
 ```Python
 from emanesh import ControlPortClient
@@ -241,7 +241,7 @@ The above script produces the following output:
  u'mask': ((u'255.255.255.0:0', 13),)}
 ```
 
-###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
+### EMANE Shell Command Example
 
 Using *emanesh* to issue a configuration query uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
 ```

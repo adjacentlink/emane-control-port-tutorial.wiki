@@ -1,6 +1,6 @@
 A statistic query is sent to retrieve one or more statistic values associated with a specified component. A component is specified using its corresponding build id. Names of one or more statistics may be specified. If no statistic names are specified, all of the component’s statistic values will be returned.
 
-###<a name='Message Specification'></a> Message Specification
+### Message Specification
 A statistic query request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_STATISTIC`. The `Request.query.statistic.buildId` must be set to the build id of the target component. The `Request.query.statistic.names` list may contain zero or more statistic element names to query. Specifying no names will result in all statistic values being returned.
 
 The `Request.sequence` should be set to the next sequence number in the client message stream.
@@ -104,7 +104,7 @@ message Response
 }
 ```
 
-###<a name='Low-Level Example'></a> Low-Level Example
+### Low-Level Example
 The below script sends a statistic query to the emulator instance running on *node-1*, targeting the largest build id of the largest NEM id present. Both the request and response messages are shown.
 
 ```Python
@@ -203,7 +203,7 @@ query {
   }
 }
 ```
-###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
+### EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same statistic query request.
 ```Python
 from emanesh import ControlPortClient
@@ -265,7 +265,7 @@ The above script produces the following output:
  u'processedUpstreamControl': (0L, 8),
  u'processedUpstreamPackets': (278194L, 8)}
 ```
-###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
+### EMANE Shell Command Example
 Using *emanesh* to issue a statistic query uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
 ```
 # emanesh node-1 get stat 1 transport

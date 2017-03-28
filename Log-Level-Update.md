@@ -1,6 +1,6 @@
 A log level update is sent to change the log level of a running emulator instance.
 
-###<a name='Message Specification'></a> Message Specification
+### Message Specification
 A log level update request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_LOGLEVEL`. The `Request.update.logLevel.level` must be set to a value in the range [0,4].
 
 |Log Level | Value |
@@ -83,7 +83,7 @@ message Response
 }
 ```
 
-###<a name='Low-Level Example'></a> Low-Level Example
+### Low-Level Example
 The below script sends a log level update to the emulator instance running on *node-1*, setting the log level to *DEBUG*. Both request and response messages are shown.
 
 ```Python
@@ -148,7 +148,7 @@ update {
   type: TYPE_UPDATE_LOGLEVEL
 }
 ```
-###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
+### EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same log level update.
 ```Python
 from emanesh import ControlPortClient
@@ -166,7 +166,7 @@ finally:
 ```
 [log-level-update-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/log-level-update-emanesh-api.py)
 
-###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
+### EMANE Shell Command Example
 Using *emanesh* to issue a log level update uses the same message exchange outlined above. 
 ```
 # emanesh node-1 loglevel 0

@@ -2,7 +2,7 @@ A configuration update is sent to update one or more configuration parameter val
 
 See [[Plugin Manifest XML]] for information on determining which configuration parameters are *running-state modifiable*.
 
-###<a name='Message Specification'></a> Message Specification
+### Message Specification
 A configuration update request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_UPDATE` and the `Request.update.type` set to `TYPE_UPDATE_CONFIGURATION`. The `Request.update.configuration.buildId` must be set to the build id of the target component. The `Request.update.configuration.parameters` list may contain one or more configuration `Request.Update.Configuration.Parameter` instances. Each parameter contains a `name` and `values` list of `Any` instances ([[Working with Any Types]]). Configuration parameters may have one or more values.
 
 The `Request.sequence` should be set to the next sequence number in the client message stream.
@@ -93,7 +93,7 @@ message Response
 }
 ```
 
-###<a name='Low-Level Example'></a> Low-Level Example
+### Low-Level Example
 The below script sends a configuration update request to the emulator instance running on *node-1*, targeting the PHY layer of the lowest NEM id present and updating the txpower to 30dBm. Both the request and response messages are shown.
 
 For simplicity, this example uses a cheat to determine the data type associated with the *txpower* configuration parameter. Querying the existing configuration will return the data type of each value. See [[Plugin Manifest XML]] for information on determining which configuration parameters are *running-state modifiable* and what their respective data types are.
@@ -203,7 +203,7 @@ sequence: 3
 reference: 3
 type: TYPE_RESPONSE_UPDATE
 ```
-###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
+### EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same configuration update request.
 ```Python
 import sys
@@ -249,7 +249,7 @@ finally:
 ```
 [configuration-update-emanesh-api.py](https://github.com/adjacentlink/emane-control-port-tutorial/blob/master/examples/configuration-update-emanesh-api.py)
 
-###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
+### EMANE Shell Command Example
 
 Using *emanesh* to issue a configuration update message uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
 ```

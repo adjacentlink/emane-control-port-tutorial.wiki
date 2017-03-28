@@ -1,6 +1,6 @@
 The emulator control port will send an error response whenever an error occurs during request processing.
 
-###<a name='Message Specification'></a> Message Specification
+### Message Specification
 An error response is a `Response` message with the `Response.type` set to `TYPE_RESPONSE_ERROR`. The `Response.error.type` will either be `TYPE_ERROR_PARAMETER` to indicate there was an issue with the content of the request or `TYPE_ERROR_MALFORMED` to indicate the request was malformed. The `Response.error.description` contains a description of the error.
 
 The `Response.sequence` is the server message stream sequence number and the `Response.reference` is the sequence number of the associated client request.
@@ -37,7 +37,7 @@ message Response
   optional Error error = 6;
 }
 ```
-###<a name='Low-Level Example'></a> Low-Level Example
+### Low-Level Example
 The below script attempts to clear a non existent statistic. Both the request and response messages are shown.
 ```Python
 import socket
@@ -112,7 +112,7 @@ error {
   description: "Unknown statistic name: foo"
 }
 ```
-###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
+### EMANE Shell Module Example
 When using the `emanesh.ControlPortClient` module, errors are translated to `ControlPortException` instances.
 ```Python
 from emanesh import ControlPortClient,ControlPortException

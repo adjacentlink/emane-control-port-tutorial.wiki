@@ -1,6 +1,6 @@
 A statistic table query is sent to retrieve one or more statistic tables associated with a specified component. A component is specified using its corresponding build id. Names of zero or more statistic tables may be specified. If no statistic table names are specified, all of the component’s statistic tables will be returned.
 
-###<a name='Message Specification'></a> Message Specification
+### Message Specification
 A statistic table query request is a `Request` message with the `Request.type` set to `TYPE_REQUEST_QUERY` and the `Request.query.type` set to `TYPE_QUERY_STATISTICTABLE`. The `Request.query.statisticTable.buildId` must be set to the build id of the target component. The `Request.query.statisticTable.names` list may contain zero or more statistic table names to query. Specifying no names will result in all tables being returned.
 
 The `Request.sequence` should be set to the next sequence number in the client message stream.
@@ -113,7 +113,7 @@ message Response
 }
 ```
 
-###<a name='Low-Level Example'></a> Low-Level Example
+### Low-Level Example
 The below script sends a statistic table query to the emulator instance running on *node-1*, targeting the largest build id of the largest NEM id present. Both the request and response messages are shown.
 
 ```Python
@@ -253,7 +253,7 @@ query {
   }
 }
 ```
-###<a name='EMANE Shell Module Example'></a> EMANE Shell Module Example
+### EMANE Shell Module Example
 Using the `emanesh.ControlPortClient` module you can issue the same statistic table query.
 ```Python
 from emanesh import ControlPortClient
@@ -305,7 +305,7 @@ The above script produces the following output:
  u'EventReceptionTable': ((u'Event', u'Total Rx'),
                           (((100, 4), (900L, 8)), ((101, 4), (900L, 8))))}
 ```
-###<a name='EMANE Shell Command Example'></a> EMANE Shell Command Example
+### EMANE Shell Command Example
 Using *emanesh* to issue a statistic table query uses the same message exchange outlined above. The *emanesh* client hides component build id mappings from the end user by using the NEM id and layer type to address specific components.
 ```
 # emanesh node-1 get table 1 phy BroadcastPacketAcceptTable0 EventReceptionTable
